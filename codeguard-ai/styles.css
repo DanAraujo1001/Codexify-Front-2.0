@@ -5,8 +5,9 @@
 /* CSS Custom Properties */
 :root, [data-theme="dark"] {
     /* Colors - Dark Theme */
-    --bg-primary: #0a0e1a;
-    --bg-secondary: #111827;
+    /* --bg-primary: #0a0e1a; */ /* Substituído: nova paleta usa surface-primary dark rgb(17,24,39) */
+    --bg-primary: #111827; /* surface-primary dark */
+    --bg-secondary: #111827; /* surface-primary dark: rgb(17, 24, 39) — mantido igual */
     --bg-tertiary: #1a2235;
     --bg-card: rgba(17, 24, 39, 0.8);
     --bg-card-hover: rgba(26, 34, 53, 0.9);
@@ -14,39 +15,59 @@
     --bg-modal: rgba(10, 14, 26, 0.95);
 
     /* Accent Colors */
-    --accent-primary: #7c3aed;
-    --accent-secondary: #a78bfa;
-    --accent-tertiary: #06b6d4;
-    --accent-success: #34d399;
-    --accent-warning: #fbbf24;
-    --accent-danger: #f87171;
-    --accent-info: #60a5fa;
+    /* --accent-primary: #7c3aed; */ /* Substituído: brand-primary da nova paleta */
+    --accent-primary: #1e3a8a; /* brand-primary: rgb(30, 58, 138) */
+    /* --accent-secondary: #a78bfa; */ /* Sem equivalente direto na nova paleta — usa brand-primary como fallback */
+    --accent-secondary: #1e3a8a; /* brand-primary fallback */
+    /* --accent-tertiary: #06b6d4; */ /* Sem equivalente direto na nova paleta — usa brand-primary como fallback */
+    --accent-tertiary: #1e3a8a; /* brand-primary fallback */
+    /* --accent-success: #34d399; */ /* Substituído: excellent da nova paleta */
+    --accent-success: #00c950; /* excellent: rgb(0, 201, 80) */
+    /* --accent-warning: #fbbf24; */ /* Substituído: medium da nova paleta */
+    --accent-warning: #f0b100; /* medium: rgb(240, 177, 0) */
+    /* --accent-danger: #f87171; */ /* Substituído: critical da nova paleta */
+    --accent-danger: #fb2c36; /* critical: rgb(251, 44, 54) */
+    /* --accent-info: #60a5fa; */ /* Sem equivalente direto na nova paleta — usa text-secondary dark como fallback */
+    --accent-info: #9ca3af; /* text-secondary dark fallback */
 
     /* Gradients */
-    --gradient-primary: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
-    --gradient-secondary: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);
-    --gradient-success: linear-gradient(135deg, #34d399 0%, #06b6d4 100%);
-    --gradient-danger: linear-gradient(135deg, #f87171 0%, #fb923c 100%);
-    --gradient-warning: linear-gradient(135deg, #fbbf24 0%, #fb923c 100%);
+    /* --gradient-primary: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%); */ /* Substituído: cores base trocadas por brand-primary */
+    --gradient-primary: linear-gradient(135deg, #1e3a8a 0%, #1e3a8a 100%); /* brand-primary */
+    /* --gradient-secondary: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%); */ /* Substituído: cores base trocadas por brand-primary */
+    --gradient-secondary: linear-gradient(135deg, #1e3a8a 0%, #111827 100%); /* brand-primary → surface-primary */
+    /* --gradient-success: linear-gradient(135deg, #34d399 0%, #06b6d4 100%); */ /* Substituído: cores base trocadas pela nova paleta */
+    --gradient-success: linear-gradient(135deg, #00c950 0%, #1e3a8a 100%); /* excellent → brand-primary */
+    /* --gradient-danger: linear-gradient(135deg, #f87171 0%, #fb923c 100%); */ /* Substituído: cores base trocadas pela nova paleta */
+    --gradient-danger: linear-gradient(135deg, #fb2c36 0%, #f0b100 100%); /* critical → medium */
+    /* --gradient-warning: linear-gradient(135deg, #fbbf24 0%, #fb923c 100%); */ /* Substituído: cores base trocadas pela nova paleta */
+    --gradient-warning: linear-gradient(135deg, #f0b100 0%, #fb2c36 100%); /* medium → critical */
     --gradient-dark: linear-gradient(135deg, #1a2235 0%, #111827 100%);
-    --gradient-glow: linear-gradient(135deg, rgba(124, 58, 237, 0.15) 0%, rgba(6, 182, 212, 0.15) 100%);
+    /* --gradient-glow: linear-gradient(135deg, rgba(124, 58, 237, 0.15) 0%, rgba(6, 182, 212, 0.15) 100%); */ /* Substituído: cor base trocada por brand-primary */
+    --gradient-glow: linear-gradient(135deg, rgba(30, 58, 138, 0.15) 0%, rgba(30, 58, 138, 0.15) 100%); /* brand-primary glow */
 
     /* Text */
-    --text-primary: #f1f5f9;
-    --text-secondary: #94a3b8;
+    /* --text-primary: #f1f5f9; */ /* Substituído: text-primary dark da nova paleta */
+    --text-primary: #ffffff; /* text-primary dark: rgb(255, 255, 255) */
+    /* --text-secondary: #94a3b8; */ /* Substituído: text-secondary dark da nova paleta */
+    --text-secondary: #9ca3af; /* text-secondary dark: rgb(156, 163, 175) */
     --text-tertiary: #64748b;
-    --text-inverse: #0a0e1a;
+    /* --text-inverse: #0a0e1a; */ /* Substituído: usa surface-primary dark como inverso */
+    --text-inverse: #111827; /* surface-primary dark */
 
     /* Borders */
-    --border-color: rgba(148, 163, 184, 0.1);
-    --border-accent: rgba(124, 58, 237, 0.3);
+    /* --border-color: rgba(148, 163, 184, 0.1); */ /* Substituído: border-default dark da nova paleta */
+    --border-color: #4b5563; /* border-default dark: rgb(75, 85, 99) */
+    /* --border-accent: rgba(124, 58, 237, 0.3); */ /* Substituído: cor base trocada por brand-primary */
+    --border-accent: rgba(30, 58, 138, 0.3); /* brand-primary com opacidade */
 
     /* Shadows */
     --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
     --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
     --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
-    --shadow-glow: 0 0 20px rgba(124, 58, 237, 0.15);
-    --shadow-glow-lg: 0 0 40px rgba(124, 58, 237, 0.2);
+    /* --shadow-glow: 0 0 20px rgba(124, 58, 237, 0.15); */ /* Substituído: cor base trocada por brand-primary */
+    --shadow-glow: 0 0 20px rgba(30, 58, 138, 0.15); /* brand-primary glow */
+    /* --shadow-glow-lg: 0 0 40px rgba(124, 58, 237, 0.2); */ /* Substituído: cor base trocada por brand-primary */
+    --shadow-glow-lg: 0 0 40px rgba(30, 58, 138, 0.2); /* brand-primary glow lg */
 
     /* Spacing */
     --sidebar-width: 260px;
